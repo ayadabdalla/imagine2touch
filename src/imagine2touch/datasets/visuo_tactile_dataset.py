@@ -2,8 +2,9 @@
 The Imagine2touch dataset: every touch of the robot with what it saw and what it felt.
 
 A Franka arm carries a ReSkin touch sensor (five magnetometers under a magnetic skin) and a depth
-camera at its wrist.  It scans a 3D-printed object into a point cloud, then repeats: pick a point of
-the scan, look at it with the wrist camera from 4 cm along the surface normal, and move the sensor
+camera at its wrist.  It scans an object into a point cloud, then repeats: pick a point of
+the scan, hold the sensor 4 cm in front of it along the surface normal, look at it with the wrist camera,
+which is then about 10 cm from the surface, and move the sensor
 along that normal until the touch reading jumps.
 
 The dataset is one file, `data/imagine2touch.npz`, made from the robot's recordings by
@@ -32,7 +33,7 @@ class VisuoTactileDataset:
                         felt its force limit first, "air" it passed the point without either, "aborted",
                         or "unknown" in the sessions of March 2023, which did not record it
       wrench            (N, 6) force [N] and torque [Nm] the robot estimated when it stopped; NaN if not recorded
-    Vision (the patch the sensor is about to cover, seen by the wrist camera from 4 cm away)
+    Vision (the patch the sensor is about to cover, seen by the wrist camera from about 10 cm away)
       depth             (N, 48, 48) depth [mm]; 0 = no reading
       depth_processed   (N, 48, 48) the same with missing pixels filled
       mask              (N, 48, 48) the pixels within 2 mm of the nearest one: the part the sensor meets
@@ -45,7 +46,7 @@ class VisuoTactileDataset:
       tool, early_tool  the fitted pose of the sensor in the frame of the robot's flange: in the sessions
                         with an ambient reading before every touch, and in those of March 2023
     Objects
-      object, shape     (N,) indices into `objects`, the recorded sessions, and `shapes`, the printed shapes
+      object, shape     (N,) indices into `objects`, the recorded sessions, and `shapes`, the shapes
       experiment        (N,) number of the experiment within the session
       scan(k)           the scan of session k, an ObjectScan; empty for the sessions of March 2023, whose
                         scans cannot be placed in the robot's frame (`has_scan(k)`)

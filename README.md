@@ -41,9 +41,15 @@ pip install -e .
 Any Python from 3.8 on works; the code is developed on 3.12. Only the real robot ties you to a
 version: its ROS client runs on Python 3.8 (see [Running on the robot](docs/running_on_the_robot.md)).
 
-Download the two datasets, `imagine2touch.npz` (8 MB) and `shape_classification.npz`, from
-[this folder](https://drive.google.com/drive/folders/1R-VS56TSSfveVk3LtNUCnogSlWpfhxf7?usp=sharing)
-into `data/`.
+Download the two datasets, `imagine2touch.npz` (8 MB) and `shape_classification.npz`, into `data/`:
+
+```bash
+pip install huggingface_hub
+hf download abdallahaymanayad772/imagine2touch --repo-type dataset --include "*.npz" --local-dir data
+```
+
+They are on [Hugging Face](https://huggingface.co/datasets/abdallahaymanayad772/imagine2touch) and in
+[this folder](https://drive.google.com/drive/folders/1R-VS56TSSfveVk3LtNUCnogSlWpfhxf7?usp=sharing).
 
 Alternatively, rebuild `imagine2touch.npz` from the
 [raw recordings](https://drive.google.com/drive/folders/1dU-ReQk-5dL5UJNuePnRpuHHKqbfHsXU?usp=drive_link):
@@ -73,11 +79,17 @@ and measures two parts of its method, which the paper describes but does not eva
 
 Every setting is in `configs/benchmark.yaml`. A stopped run continues where it left off.
 
-The trained weights, one file per seed, are in
+The trained weights, one file per seed, are on
+[Hugging Face](https://huggingface.co/abdallahaymanayad772/imagine2touch) and in
 [this folder](https://drive.google.com/drive/folders/1P66Ftne3HvHGfzJrjKy9DqyUtpefgg3b?usp=sharing):
 the five recognition models, `touch_scan_seed0.pt` to `touch_scan_seed4.pt` (20 MB each), and the five
 shape classifiers, `shape_classifier_seed0.pt` to `shape_classifier_seed4.pt`.
-Put into `results/benchmark/models/`, the benchmark uses them and gives the tables below
+
+```bash
+hf download abdallahaymanayad772/imagine2touch --include "*.pt" --local-dir results/benchmark/models
+```
+
+Put there, the benchmark uses them and gives the tables below
 exactly; without them it trains its own, which differ slightly from one computer to another.
 `TouchModel.load(path)` and `ShapeClassifier.load(path)` load one for use elsewhere.
 

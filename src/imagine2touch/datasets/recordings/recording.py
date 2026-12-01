@@ -6,7 +6,7 @@ One recording of the robot: one experiment on one object, as a set of files.
       <object>_tactile/experiment_<e>_reskin_ambient    reading taken just before the contact
       <object>_poses/experiment_<e>_final_contact       the point on the object the robot was sent to [m]
       <object>_poses/experiment_<e>_rotations           the orientation it was sent in, quaternion (x, y, z, w)
-      <object>_poses/experiment_<e>_prepare_contact     the point 4 cm in front, from which the camera looked [m]
+      <object>_poses/experiment_<e>_prepare_contact     the point 4 cm in front, where the sensor was held while the camera looked [m]
       <object>_poses/experiment_<e>_joints_state        the seven joint angles when the robot stopped [rad]
       <object>_poses/experiment_<e>_reached_pose        the 4x4 pose it stopped at (new recordings only)
       <object>_forces/experiment_<e>_forces_torques     the wrench the robot estimated when it stopped
@@ -58,7 +58,7 @@ class Recording:
     # ------------------------------------------------------------------ where things are
     @property
     def shape(self):
-        """'star_v_1' -> 'star': the same printed shape was recorded in several sessions."""
+        """'star_v_1' -> 'star': the same shape was recorded in several sessions."""
         return re.sub(r"_v_\d+$", "", self.object)
 
     def array_path(self, key):

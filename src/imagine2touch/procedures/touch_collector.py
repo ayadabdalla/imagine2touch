@@ -3,9 +3,9 @@ Collecting touches (paper: Fig. 1a, 1b).
 
 For one touch the robot
   1. picks a point of the object's scan at random among those it can reach safely,
-  2. holds the wrist camera 4 cm in front of the point, along the surface normal, and keeps the part
-     of the depth image that the sensor is about to cover,
-  3. puts the sensor where the camera was and moves it onto the surface until it feels it,
+  2. holds the sensor 4 cm in front of the point, along the surface normal, shifted so that the wrist
+     camera looks at the point, and keeps the part of the depth image that the sensor is about to cover,
+  3. puts the sensor in front of the point and moves it onto the surface until it feels it,
   4. stores the image, the reading and where it stopped, and backs away.
 """
 
