@@ -50,11 +50,17 @@ class Benchmark:
     def trained_model(self, seed, kind, cleaned=True):
         """
         The model of the paper, trained once and shared by the experiments: the paper's network and
-        recipe on the paper's training objects, with images of `kind`.  Its weights are kept in
-        <results>/models/touch_<kind>_seed<seed>.pt and loaded from there if the file exists.
+        recipe on the paper's training objects, with images of `kind`.  Its weights are saved in
+        <results>/models/ and loaded from there if the file exists:
+
+          I2T_encoder_decoder_seed_<seed>.pt           for the kind of image recognition uses
+          I2T_encoder_decoder_<kind>_seed_<seed>.pt    for any other kind
         """
         key = (seed, kind, cleaned)
-        path = self.results / "models" / f"touch_{kind}_seed{seed}.pt"
+        if kind == self.config.object_recognition.train_on:
+            path = self.results / "models" / f"I2T_encoder_decoder_seed_{seed}.pt"
+        else:
+            path = self.results / "models" / f"I2T_encoder_decoder_{kind}_seed_{seed}.pt"
         if key not in self._models and cleaned and path.exists():      # a saved model is loaded, not trained again
             print(f"loading the model {path}", flush=True)
             self._models[key] = TouchModel.load(path)

@@ -48,8 +48,7 @@ pip install huggingface_hub
 hf download abdallahaymanayad772/imagine2touch --repo-type dataset --include "*.npz" --local-dir data
 ```
 
-They are on [Hugging Face](https://huggingface.co/datasets/abdallahaymanayad772/imagine2touch) and in
-[this folder](https://drive.google.com/drive/folders/1R-VS56TSSfveVk3LtNUCnogSlWpfhxf7?usp=sharing).
+They are on [Hugging Face](https://huggingface.co/datasets/abdallahaymanayad772/imagine2touch).
 
 Alternatively, rebuild `imagine2touch.npz` from the
 [raw recordings](https://drive.google.com/drive/folders/1dU-ReQk-5dL5UJNuePnRpuHHKqbfHsXU?usp=drive_link):
@@ -80,9 +79,8 @@ and measures two parts of its method, which the paper describes but does not eva
 Every setting is in `configs/benchmark.yaml`. A stopped run continues where it left off.
 
 The trained weights, one file per seed, are on
-[Hugging Face](https://huggingface.co/abdallahaymanayad772/imagine2touch) and in
-[this folder](https://drive.google.com/drive/folders/1P66Ftne3HvHGfzJrjKy9DqyUtpefgg3b?usp=sharing):
-the five recognition models, `touch_scan_seed0.pt` to `touch_scan_seed4.pt` (20 MB each), and the five
+[Hugging Face](https://huggingface.co/abdallahaymanayad772/imagine2touch):
+the five recognition models, `I2T_encoder_decoder_seed_0.pt` to `I2T_encoder_decoder_seed_4.pt` (20 MB each), and the five
 shape classifiers, `shape_classifier_seed0.pt` to `shape_classifier_seed4.pt`.
 
 ```bash
@@ -111,7 +109,7 @@ and 0.93 for all stamps.
 **Object recognition, primitives**: the simulated robot touches parallelogram, square or star ten times and chooses
 among the three. One such round of ten touches is a trial; each object gets twenty trials with each of
 the five models. The model is trained on flower and hexagon only, on
-depth images of their scans. Where the sensor meets the object, both methods are scored from the real
+depth images of their scans; the paper trained on the depth images of the wrist camera. Where the sensor meets the object, both methods are scored from the real
 touch recorded nearest to it. The columns give the share of single touches that vote for the touched
 object, and the share of trials that name it.
 

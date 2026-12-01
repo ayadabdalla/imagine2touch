@@ -1,8 +1,7 @@
 # Data
 
 Two files go here, both from
-[Hugging Face](https://huggingface.co/datasets/abdallahaymanayad772/imagine2touch) or the
-[datasets folder](https://drive.google.com/drive/folders/1R-VS56TSSfveVk3LtNUCnogSlWpfhxf7?usp=sharing):
+[Hugging Face](https://huggingface.co/datasets/abdallahaymanayad772/imagine2touch):
 
 - `imagine2touch.npz` (8 MB): the dataset of the paper, 1,630 touches of six objects (`flower`,
   `hexagon`, `parallelogram`, `star`, `square`, `cutter`).
